@@ -44,25 +44,21 @@ private struct _UIViewFinder<T: UIView>: UIViewRepresentable {
     }
     
     private func findDownwards(from root: UIView, skipping source: UIView, sourceFrame: CGRect) -> T? {
-        if let target = root as? T {
+        if root !== source, let target = root as? T {
             let frame = target.convert(target.bounds, to: nil)
             if frame.intersects(sourceFrame) {
                 return target
             }
         }
-        
+
         for subview in root.subviews {
             if subview === source { continue }
-            
-            if let target = subview as? T {
-                return target
-            }
-            
+
             if let found = findDownwards(from: subview, skipping: source, sourceFrame: sourceFrame) {
                 return found
             }
         }
-        
+
         return nil
     }
     
